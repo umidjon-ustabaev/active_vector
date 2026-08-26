@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    rogalik (0.1.0)
+    rogalik (0.1.0.pre)
       faraday (~> 2.0)
       openai (~> 0.62.0)
 
