@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    vector_record (0.1.0)
+    rogalik (0.1.0)
       faraday (~> 2.0)
       openai (~> 0.62.0)
 
@@ -139,9 +139,9 @@ PLATFORMS
 DEPENDENCIES
   irb
   rake (~> 13.0)
+  rogalik!
   rspec (~> 3.0)
   rubocop-rails-omakase
-  vector_record!
 
 BUNDLED WITH
    2.7.2
