@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require_relative "vector_record/version"
-require_relative "vector_record/configuration"
+require_relative "rogalik/version"
+require_relative "rogalik/configuration"
 
-# Top-level namespace for the VectorRecord library.
-module VectorRecord
-  # Base error class for all VectorRecord exceptions.
+# Top-level namespace for the Rogalik library.
+module Rogalik
+  # Base error class for all Rogalik exceptions.
   class Error < StandardError; end
   # Represents a single loaded document with its content and provenance.
   Document = Struct.new(:id, :page_content, :source, :metadata, :embeddings, keyword_init: true)
@@ -24,7 +24,7 @@ module VectorRecord
     # @return [void]
     #
     # @example
-    #   VectorRecord.configure do |config|
+    #   Rogalik.configure do |config|
     #     config.embeddings.provider  = "openai"
     #     config.vector_store.adapter = :qdrant
     #   end
@@ -79,7 +79,7 @@ module VectorRecord
     # @return [void]
     def self.plugin(mod, ...)
       if mod.is_a?(Symbol)
-        require "vector_record/plugins/#{mod}"
+        require "rogalik/plugins/#{mod}"
         mod = PLUGINS.fetch(mod)
       end
 
@@ -137,7 +137,7 @@ module VectorRecord
 
     def initialize(source, logger: nil)
       @source = source
-      @logger = logger || VectorRecord.configuration.logger
+      @logger = logger || Rogalik.configuration.logger
       @loader = Loader.new(source, logger)
       @chunker = Chunker.new
       @embeddings = Embeddings.new

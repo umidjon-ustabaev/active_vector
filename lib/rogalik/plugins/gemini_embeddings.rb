@@ -2,10 +2,10 @@
 
 require "faraday"
 
-module VectorRecord
+module Rogalik
   module Plugins
     module GeminiEmbeddings
-      VectorRecord::Pipeline.register_plugin(:gemini_embeddings, self)
+      Rogalik::Pipeline.register_plugin(:gemini_embeddings, self)
       module EmbeddingsMethods
         BASE_URL = "https://generativelanguage.googleapis.com"
         private_constant :BASE_URL
@@ -19,8 +19,8 @@ module VectorRecord
         # @return [String] base URL for the Gemini API
         attr_reader :base_url
 
-        # @param config [VectorRecord::Configuration::Embeddings]
-        def initialize(config: VectorRecord.configuration.embeddings)
+        # @param config [Rogalik::Configuration::Embeddings]
+        def initialize(config: Rogalik.configuration.embeddings)
           api_key = config.api_key || ENV["GEMINI_API_KEY"]
           raise ArgumentError, "Gemini API key is required, set through env GEMINI_API_KEY or config" if api_key.nil?
           raise ArgumentError, "Gemini model name is required" if config.model.nil?

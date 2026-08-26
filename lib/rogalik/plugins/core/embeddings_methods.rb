@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-module VectorRecord
+module Rogalik
   module Plugins
     module Core
       # Mixin that wires the configured embeddings provider into any class that includes it.
       #
       # When included, {.included} reads the active provider from
-      # {VectorRecord.configuration} and delegates to {VectorRecord::Embeddings.load},
+      # {Rogalik.configuration} and delegates to {Rogalik::Embeddings.load},
       # which requires the provider file and mixes in its +ProviderMethods+.
       # The including class therefore gains the full embedding interface
       # (+embed_text+, +embed_documents+, etc.) without knowing which
@@ -14,10 +14,10 @@ module VectorRecord
       #
       # @example
       #   # config/initializer
-      #   VectorRecord.configure { |c| c.embeddings.provider = :open_ai }
+      #   Rogalik.configure { |c| c.embeddings.provider = :open_ai }
       #
       #   class MyEmbedder
-      #     include VectorRecord::Plugins::Core::EmbeddingsMethods
+      #     include Rogalik::Plugins::Core::EmbeddingsMethods
       #     # => now has #embed_text, #embed_documents from OpenAIEmbeddings::ProviderMethods
       #   end
       module EmbeddingsMethods

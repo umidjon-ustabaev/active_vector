@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-module VectorRecord
+module Rogalik
   module Plugins
     module Core
-      # Instance methods mixed into VectorRecord::Pipeline::Loader.
+      # Instance methods mixed into Rogalik::Pipeline::Loader.
       #
       # Provides file-based document loading that yields {Document} objects to
       # the pipeline. Each loader is initialized with a source path and a logger,
@@ -11,7 +11,7 @@ module VectorRecord
       #
       # @example
       #   class MyLoader
-      #     include VectorRecord::Plugins::Core::LoaderMethods
+      #     include Rogalik::Plugins::Core::LoaderMethods
       #   end
       #
       #   MyLoader.new("path/to/file.txt", logger).load { |doc| process(doc) }

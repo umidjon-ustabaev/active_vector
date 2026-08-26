@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-module VectorRecord
+module Rogalik
   module Plugins
     module Core
-      # Instance methods mixed into {VectorRecord::Pipeline::VectorStore}.
+      # Instance methods mixed into {Rogalik::Pipeline::VectorStore}.
       module VectorStoreMethods
         # Persists embedded documents to the vector store.
         #

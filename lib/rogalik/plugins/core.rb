@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
-module VectorRecord
+module Rogalik
   module Plugins
     # Core plugin — provides default implementations for every pipeline stage.
     #
-    # This module is automatically loaded by {VectorRecord::Pipeline} and serves
+    # This module is automatically loaded by {Rogalik::Pipeline} and serves
     # as the baseline behaviour that other plugins can override or extend.
     #
     # Sub-modules are kept in +plugins/core/+ and mixed into their respective
-    # stage classes by {VectorRecord::Pipeline.plugin}.
+    # stage classes by {Rogalik::Pipeline.plugin}.
     module Core
-      VectorRecord::Pipeline.register_plugin(:core, self)
+      Rogalik::Pipeline.register_plugin(:core, self)
     end
   end
 end

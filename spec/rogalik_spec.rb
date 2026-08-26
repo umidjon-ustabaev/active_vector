@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-RSpec.describe VectorRecord do
+RSpec.describe Ragalik do
   it "has a version number" do
-    expect(VectorRecord::VERSION).not_to be nil
+    expect(Ragalik::VERSION).not_to be nil
   end
 
   it "does something useful" do

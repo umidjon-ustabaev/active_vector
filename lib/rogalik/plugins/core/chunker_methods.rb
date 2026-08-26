@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-module VectorRecord
+module Rogalik
   module Plugins
     module Core
-      # Instance methods mixed into {VectorRecord::Pipeline::Chunker}.
+      # Instance methods mixed into {Rogalik::Pipeline::Chunker}.
       module ChunkerMethods
         # Splits documents into smaller chunks suitable for embedding.
         #

@@ -2,14 +2,14 @@
 
 require "logger"
 
-module VectorRecord
-  # Holds all configuration for the VectorRecord library.
+module Rogalik
+  # Holds all configuration for the Rogalik library.
   #
-  # Access the singleton via {VectorRecord.configuration} and mutate it
-  # through the {VectorRecord.configure} block.
+  # Access the singleton via {Rogalik.configuration} and mutate it
+  # through the {Rogalik.configure} block.
   #
   # @example
-  #   VectorRecord.configure do |config|
+  #   Rogalik.configure do |config|
   #     config.embeddings.provider  = "openai"
   #     config.embeddings.api_token = "sk-..."
   #     config.vector_store.adapter = :pgvector

@@ -2,10 +2,10 @@
 
 require "openai"
 
-module VectorRecord
+module Rogalik
   module Plugins
     module OpenAIEmbeddings
-      VectorRecord::Pipeline.register_plugin(:open_ai_embeddings, self)
+      Rogalik::Pipeline.register_plugin(:open_ai_embeddings, self)
       module EmbeddingsMethods
         # @return [String] OpenAI API key
         attr_reader :api_key
@@ -13,8 +13,8 @@ module VectorRecord
         # @return [String] embedding model name
         attr_reader :model
 
-        # @param config [VectorRecord::Configuration::Embeddings]]
-        def initialize(config = VectorRecord.configuration.embeddings)
+        # @param config [Rogalik::Configuration::Embeddings]]
+        def initialize(config = Rogalik.configuration.embeddings)
           api_key = config.api_key || ENV["OPENAI_API_KEY"]
           raise ArgumentError, "OpenAI API key is required, set through env OPENAI_API_KEY or config" if api_key.nil?
           raise ArgumentError, "OpenAI model name is required" if config.model.nil?
