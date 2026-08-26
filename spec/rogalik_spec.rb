@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-RSpec.describe Ragalik do
+RSpec.describe Rogalik do
   it "has a version number" do
-    expect(Ragalik::VERSION).not_to be nil
+    expect(Rogalik::VERSION).not_to be nil
   end
 
   it "does something useful" do
