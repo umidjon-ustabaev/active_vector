@@ -1,0 +1,37 @@
+name: Publish on Main Merge
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Publish if Version Bumped
+        env:
+          GEM_HOST_API_KEY: "${{ secrets.RUBYGEMS_API_KEY }}"
+        run: |
+          GEM_NAME=$(ruby -r ./lib/rogalik/version.rb -e "puts Rogalik::VERSION")
+          
+          # Check if version already exists on RubyGems
+          if gem search -e ^rogalik$ -v "$GEM_NAME" | grep -q "$GEM_NAME"; then
+            echo "Version $GEM_NAME already published to RubyGems. Skipping push."
+          else
+            echo "New version detected ($GEM_NAME). Publishing to RubyGems..."
+            mkdir -p ~/.gem
+            echo "---" > ~/.gem/credentials
+            echo ":rubygems_api_key: ${GEM_HOST_API_KEY}" > ~/.gem/credentials
+            chmod 0600 ~/.gem/credentials
+          
+            gem build *.gemspec
+            gem push *.gem
+          fi
